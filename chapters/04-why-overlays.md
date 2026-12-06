@@ -130,60 +130,6 @@ The next chapter opens up the VXLAN packet byte by byte and walks a frame all th
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-4-why-overlays).
-
-**1. What does Layer 2 adjacency mean for two servers?**
-
-- A. They are in the same rack
-- B. They behave as if on the same Ethernet segment, same subnet, able to broadcast to each other
-- C. They share a power supply
-- D. They connect to the same spine
-
-**2. Why does VM mobility need Layer 2 adjacency?**
-
-- A. A moved VM must get a new IP address
-- B. VMs can only move within one leaf
-- C. A moved VM expects to keep its IP address and default gateway
-- D. Spanning tree requires it
-
-**3. Why not simply stretch VLANs across the whole fabric at Layer 2?**
-
-- A. It brings back spanning tree, broadcast storms and the 4094-VLAN ceiling
-- B. VLANs cannot carry IP traffic
-- C. Leaves do not support VLANs
-- D. It would need more spines
-
-**4. In overlay networking, what is the underlay?**
-
-- A. The tenant's virtual network
-- B. The physical routed fabric that carries the tunnels
-- C. The VXLAN header
-- D. The hypervisor's virtual switch
-
-**5. What does a tunnel endpoint do with a tenant's Ethernet frame?**
-
-- A. Drops it if it is a broadcast
-- B. Converts it to a routed packet with a new IP header and discards the MACs
-- C. Wraps the whole frame inside an IP packet addressed to the far tunnel endpoint
-- D. Forwards it unchanged across the spines
-
-**6. Why does the overlay/underlay split keep the underlay stable?**
-
-- A. The underlay is configured once and never powered off
-- B. The underlay deals only with outer IP headers between switches; tenant changes stay in the overlay
-- C. Tenants cannot send traffic through the underlay
-- D. The underlay runs no routing protocol
-
-**7. Which encapsulation became the industry default for hardware data center fabrics?**
-
-- A. NVGRE
-- B. STT
-- C. Geneve
-- D. VXLAN
-
-**8. Why does VXLAN use UDP as its outer transport?**
-
-- A. UDP is encrypted
-- B. UDP ports let the fabric's ECMP hashing spread tunneled flows across spines
-- C. UDP guarantees delivery
-- D. Spines can only forward UDP
+```quiz
+{"questions": [{"q": "What does Layer 2 adjacency mean for two servers?", "options": ["They are in the same rack", "They behave as if on the same Ethernet segment, same subnet, able to broadcast to each other", "They share a power supply", "They connect to the same spine"], "answer": 1, "explanation": "Layer 2 adjacency is about sharing a broadcast domain and subnet, not physical placement."}, {"q": "Why does VM mobility need Layer 2 adjacency?", "options": ["A moved VM must get a new IP address", "VMs can only move within one leaf", "A moved VM expects to keep its IP address and default gateway", "Spanning tree requires it"], "answer": 2, "explanation": "A migrating VM keeps its IP and gateway, which only works if both hosts appear to be on the same segment."}, {"q": "Why not simply stretch VLANs across the whole fabric at Layer 2?", "options": ["It brings back spanning tree, broadcast storms and the 4094-VLAN ceiling", "VLANs cannot carry IP traffic", "Leaves do not support VLANs", "It would need more spines"], "answer": 0, "explanation": "Stretching Layer 2 undoes the routed design of Part I and reintroduces its problems."}, {"q": "In overlay networking, what is the underlay?", "options": ["The tenant's virtual network", "The physical routed fabric that carries the tunnels", "The VXLAN header", "The hypervisor's virtual switch"], "answer": 1, "explanation": "The underlay is the routed spine-leaf fabric; the overlay is the virtual network built on top of it."}, {"q": "What does a tunnel endpoint do with a tenant's Ethernet frame?", "options": ["Drops it if it is a broadcast", "Converts it to a routed packet with a new IP header and discards the MACs", "Wraps the whole frame inside an IP packet addressed to the far tunnel endpoint", "Forwards it unchanged across the spines"], "answer": 2, "explanation": "Encapsulation keeps the original frame intact as the inner packet and adds an outer IP header the fabric can route."}, {"q": "Why does the overlay/underlay split keep the underlay stable?", "options": ["The underlay is configured once and never powered off", "The underlay deals only with outer IP headers between switches; tenant changes stay in the overlay", "Tenants cannot send traffic through the underlay", "The underlay runs no routing protocol"], "answer": 1, "explanation": "VMs come, go and move inside the overlay. The underlay only sees outer packets between switches, so it rarely changes."}, {"q": "Which encapsulation became the industry default for hardware data center fabrics?", "options": ["NVGRE", "STT", "Geneve", "VXLAN"], "answer": 3, "explanation": "VXLAN won in hardware fabrics. Geneve is gaining ground, especially in software; NVGRE and STT were early contenders."}, {"q": "Why does VXLAN use UDP as its outer transport?", "options": ["UDP is encrypted", "UDP ports let the fabric's ECMP hashing spread tunneled flows across spines", "UDP guarantees delivery", "Spines can only forward UDP"], "answer": 1, "explanation": "ECMP hashes on ports among other fields; UDP gives VXLAN a port field to vary per flow. UDP does not encrypt or guarantee delivery."}]}
+```

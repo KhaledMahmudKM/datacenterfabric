@@ -181,60 +181,6 @@ The original VXLAN specification answered this with flooding and data-plane lear
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-5-the-vxlan-data-plane).
-
-**1. In a spine-leaf fabric, which switches are the VTEPs?**
-
-- A. The leaves
-- B. The spines
-- C. The border routers only
-- D. Every switch equally
-
-**2. What address does a VTEP use as the source of its tunnels?**
-
-- A. Its management IP
-- B. The server's IP
-- C. Its underlay loopback
-- D. The spine's loopback
-
-**3. What is the well-known UDP destination port for VXLAN?**
-
-- A. 179
-- B. 4789
-- C. 8472
-- D. 6081
-
-**4. How many bits is the VXLAN Network Identifier (VNI)?**
-
-- A. 12
-- B. 16
-- C. 24
-- D. 32
-
-**5. Why is the outer UDP source port set to a hash of the inner flow?**
-
-- A. To identify the tenant
-- B. So different inner flows hash onto different spines, using all ECMP paths
-- C. To mark the packet as VXLAN
-- D. To carry the VNI
-
-**6. What do the spines look at when forwarding a VXLAN packet?**
-
-- A. The inner Ethernet frame
-- B. The VNI
-- C. The outer headers only: UDP between two loopbacks
-- D. The tenant's VLAN ID
-
-**7. Two tenants both use VLAN 10 on their servers. How does the fabric keep them apart?**
-
-- A. Each tenant's VLAN 10 is mapped to a different VNI
-- B. It refuses the second tenant
-- C. The spines filter by MAC address
-- D. Each tenant gets its own spine
-
-**8. Which question does the VXLAN data plane, on its own, leave open?**
-
-- A. How the outer IP packet is routed
-- B. Which UDP port to use
-- C. How a VTEP learns which remote VTEP holds a given MAC, and how to handle broadcasts
-- D. How large the VNI is
+```quiz
+{"questions": [{"q": "In a spine-leaf fabric, which switches are the VTEPs?", "options": ["The leaves", "The spines", "The border routers only", "Every switch equally"], "answer": 0, "explanation": "Leaves sit between the servers and the fabric, so they encapsulate and decapsulate. Spines just route the outer packets."}, {"q": "What address does a VTEP use as the source of its tunnels?", "options": ["Its management IP", "The server's IP", "Its underlay loopback", "The spine's loopback"], "answer": 2, "explanation": "Tunnels run between loopbacks, which the underlay already reaches over ECMP. That is the tie between the two layers."}, {"q": "What is the well-known UDP destination port for VXLAN?", "options": ["179", "4789", "8472", "6081"], "answer": 1, "explanation": "4789 is the IANA port for VXLAN. 179 is BGP, 6081 is Geneve, and 8472 is an older Linux default."}, {"q": "How many bits is the VXLAN Network Identifier (VNI)?", "options": ["12", "16", "24", "32"], "answer": 2, "explanation": "24 bits gives about 16 million segments, against 12 bits and 4094 usable values for a VLAN ID."}, {"q": "Why is the outer UDP source port set to a hash of the inner flow?", "options": ["To identify the tenant", "So different inner flows hash onto different spines, using all ECMP paths", "To mark the packet as VXLAN", "To carry the VNI"], "answer": 1, "explanation": "Without it, all traffic between two VTEPs would have identical outer headers and pin to one spine."}, {"q": "What do the spines look at when forwarding a VXLAN packet?", "options": ["The inner Ethernet frame", "The VNI", "The outer headers only: UDP between two loopbacks", "The tenant's VLAN ID"], "answer": 2, "explanation": "Spines route the outer IP packet and never look inside it."}, {"q": "Two tenants both use VLAN 10 on their servers. How does the fabric keep them apart?", "options": ["Each tenant's VLAN 10 is mapped to a different VNI", "It refuses the second tenant", "The spines filter by MAC address", "Each tenant gets its own spine"], "answer": 0, "explanation": "VLAN IDs are local; the VNI is the fabric-wide segment number, and different VNIs are isolated."}, {"q": "Which question does the VXLAN data plane, on its own, leave open?", "options": ["How the outer IP packet is routed", "Which UDP port to use", "How a VTEP learns which remote VTEP holds a given MAC, and how to handle broadcasts", "How large the VNI is"], "answer": 2, "explanation": "The data plane forwards; knowing where MACs live is a control-plane question, answered first by flood-and-learn, then by EVPN."}]}
+```

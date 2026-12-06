@@ -128,60 +128,6 @@ That is exactly what **EVPN** does. It is a BGP-based control plane for the VXLA
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-6-flood-and-learn-vxlan).
-
-**1. What does BUM stand for?**
-
-- A. Bridged, Unicast and Multicast
-- B. Broadcast, Unicast and MAC
-- C. Border, Underlay and Multicast
-- D. Broadcast, Unknown-unicast and Multicast
-
-**2. An ARP request asking 'who has 10.1.1.5?' is which kind of BUM traffic?**
-
-- A. Unknown unicast
-- B. Broadcast
-- C. Multicast
-- D. It is not BUM traffic
-
-**3. In head-end (ingress) replication, who makes the copies of a BUM frame?**
-
-- A. The spines
-- B. A multicast rendezvous point
-- C. The receiving server
-- D. The source VTEP, one unicast copy per remote VTEP in the VNI
-
-**4. What is the main drawback of using underlay multicast for BUM delivery?**
-
-- A. It sends more copies from the source
-- B. It requires running multicast routing (PIM) across the underlay
-- C. It cannot reach more than two VTEPs
-- D. It disables ECMP
-
-**5. In data-plane learning, which two fields does a VTEP record when it decapsulates a frame?**
-
-- A. Inner destination MAC and outer destination IP
-- B. VNI and UDP source port
-- C. Inner source MAC and outer source IP
-- D. Inner source IP and spine address
-
-**6. What is the root cause of flood-and-learn's scaling problems?**
-
-- A. VXLAN headers are too small
-- B. Leaves have too few ports
-- C. The underlay uses BGP
-- D. There is no control plane: all knowledge comes from watching traffic
-
-**7. Why is ARP a particular burden in a large flood-and-learn VNI?**
-
-- A. ARP cannot cross VXLAN tunnels
-- B. Every host broadcasts ARP periodically, and each broadcast is flooded to every VTEP in the segment
-- C. ARP replies are encrypted
-- D. ARP disables data-plane learning
-
-**8. What fix does the chapter propose?**
-
-- A. Bigger MAC tables
-- B. Turn off ARP
-- C. Let VTEPs use BGP to tell each other which hosts they have
-- D. Return to stretched VLANs
+```quiz
+{"questions": [{"q": "What does BUM stand for?", "options": ["Bridged, Unicast and Multicast", "Broadcast, Unicast and MAC", "Border, Underlay and Multicast", "Broadcast, Unknown-unicast and Multicast"], "answer": 3, "explanation": "BUM is the traffic a VTEP must flood: broadcasts, unicast to unlearned MACs, and multicast."}, {"q": "An ARP request asking 'who has 10.1.1.5?' is which kind of BUM traffic?", "options": ["Unknown unicast", "Broadcast", "Multicast", "It is not BUM traffic"], "answer": 1, "explanation": "ARP requests are sent to the broadcast MAC address."}, {"q": "In head-end (ingress) replication, who makes the copies of a BUM frame?", "options": ["The spines", "A multicast rendezvous point", "The receiving server", "The source VTEP, one unicast copy per remote VTEP in the VNI"], "answer": 3, "explanation": "The source does all the work. It needs no fabric support, but the copies grow with the number of VTEPs."}, {"q": "What is the main drawback of using underlay multicast for BUM delivery?", "options": ["It sends more copies from the source", "It requires running multicast routing (PIM) across the underlay", "It cannot reach more than two VTEPs", "It disables ECMP"], "answer": 1, "explanation": "Multicast is efficient at the source, but many operators avoid running PIM in the underlay for its complexity."}, {"q": "In data-plane learning, which two fields does a VTEP record when it decapsulates a frame?", "options": ["Inner destination MAC and outer destination IP", "VNI and UDP source port", "Inner source MAC and outer source IP", "Inner source IP and spine address"], "answer": 2, "explanation": "The inner source MAC lives behind the outer source IP, the sending VTEP's loopback."}, {"q": "What is the root cause of flood-and-learn's scaling problems?", "options": ["VXLAN headers are too small", "Leaves have too few ports", "The underlay uses BGP", "There is no control plane: all knowledge comes from watching traffic"], "answer": 3, "explanation": "VTEPs never tell each other what they know, so every discovery needs flooding."}, {"q": "Why is ARP a particular burden in a large flood-and-learn VNI?", "options": ["ARP cannot cross VXLAN tunnels", "Every host broadcasts ARP periodically, and each broadcast is flooded to every VTEP in the segment", "ARP replies are encrypted", "ARP disables data-plane learning"], "answer": 1, "explanation": "A steady rain of ARP broadcasts consumes bandwidth and CPU on every VTEP, even those that don't care."}, {"q": "What fix does the chapter propose?", "options": ["Bigger MAC tables", "Turn off ARP", "Let VTEPs use BGP to tell each other which hosts they have", "Return to stretched VLANs"], "answer": 2, "explanation": "BGP already runs the underlay and exists to distribute reachability. Using it for host information is EVPN."}]}
+```

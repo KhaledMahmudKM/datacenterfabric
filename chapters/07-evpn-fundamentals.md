@@ -174,60 +174,6 @@ To actually carry all this information, EVPN defines several **route types**, ea
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-7-evpn-fundamentals).
-
-**1. What is EVPN in an EVPN-VXLAN fabric?**
-
-- A. A replacement for the VXLAN data plane
-- B. A BGP-based control plane that distributes host and segment information
-- C. A new encapsulation format
-- D. A spanning tree variant
-
-**2. Which RFC describes running EVPN over a VXLAN data plane?**
-
-- A. RFC 7348
-- B. RFC 7432
-- C. RFC 7938
-- D. RFC 8365
-
-**3. With EVPN, how does a VTEP learn about its local hosts?**
-
-- A. From BGP updates
-- B. From the spines' MAC tables
-- C. It does not need to learn them
-- D. The ordinary way, from the data plane or ARP, then advertises them
-
-**4. Why do VTEPs peer with route reflectors instead of with each other?**
-
-- A. Route reflectors encrypt EVPN routes
-- B. It keeps the number of BGP sessions linear in the number of VTEPs instead of quadratic
-- C. VTEPs cannot run eBGP
-- D. Route reflectors forward the data traffic
-
-**5. Which address family carries EVPN routes in BGP?**
-
-- A. AFI 1, SAFI 1
-- B. AFI 2, SAFI 1
-- C. AFI 25 (L2VPN), SAFI 70 (EVPN)
-- D. AFI 25, SAFI 65
-
-**6. What is the job of a Route Distinguisher (RD)?**
-
-- A. To decide which VTEPs import a route
-- B. To make each advertised address globally unique, even when tenants overlap
-- C. To identify the VXLAN port
-- D. To elect a designated forwarder
-
-**7. What is the job of a Route Target (RT)?**
-
-- A. To make routes unique
-- B. To control which routes a VTEP exports and imports
-- C. To carry the MAC address
-- D. To set the BGP next hop
-
-**8. Which of these does EVPN make possible that flood-and-learn could not do?**
-
-- A. ECMP across spines
-- B. Larger VNIs
-- C. ARP suppression, answering ARP locally from learned IP-to-MAC bindings
-- D. Routed underlay links
+```quiz
+{"questions": [{"q": "What is EVPN in an EVPN-VXLAN fabric?", "options": ["A replacement for the VXLAN data plane", "A BGP-based control plane that distributes host and segment information", "A new encapsulation format", "A spanning tree variant"], "answer": 1, "explanation": "EVPN is the control plane; VXLAN remains the data plane that forwards packets."}, {"q": "Which RFC describes running EVPN over a VXLAN data plane?", "options": ["RFC 7348", "RFC 7432", "RFC 7938", "RFC 8365"], "answer": 3, "explanation": "RFC 7432 defined EVPN, RFC 8365 covers EVPN over VXLAN (network virtualization overlays), RFC 7348 is VXLAN itself."}, {"q": "With EVPN, how does a VTEP learn about its local hosts?", "options": ["From BGP updates", "From the spines' MAC tables", "It does not need to learn them", "The ordinary way, from the data plane or ARP, then advertises them"], "answer": 3, "explanation": "Locally attached hosts are still learned locally; the change is that the VTEP immediately advertises them in BGP."}, {"q": "Why do VTEPs peer with route reflectors instead of with each other?", "options": ["Route reflectors encrypt EVPN routes", "It keeps the number of BGP sessions linear in the number of VTEPs instead of quadratic", "VTEPs cannot run eBGP", "Route reflectors forward the data traffic"], "answer": 1, "explanation": "A full mesh of n VTEPs needs about n squared sessions; with reflectors, each VTEP needs one or two."}, {"q": "Which address family carries EVPN routes in BGP?", "options": ["AFI 1, SAFI 1", "AFI 2, SAFI 1", "AFI 25 (L2VPN), SAFI 70 (EVPN)", "AFI 25, SAFI 65"], "answer": 2, "explanation": "AFI 1 SAFI 1 is IPv4 unicast, used by the underlay. EVPN is L2VPN/EVPN, 25/70, often on the same sessions."}, {"q": "What is the job of a Route Distinguisher (RD)?", "options": ["To decide which VTEPs import a route", "To make each advertised address globally unique, even when tenants overlap", "To identify the VXLAN port", "To elect a designated forwarder"], "answer": 1, "explanation": "The RD keeps overlapping tenant addresses distinct inside BGP. Import decisions are the Route Target's job."}, {"q": "What is the job of a Route Target (RT)?", "options": ["To make routes unique", "To control which routes a VTEP exports and imports", "To carry the MAC address", "To set the BGP next hop"], "answer": 1, "explanation": "An RT is an extended community; a VTEP imports only routes carrying an RT it is configured to accept."}, {"q": "Which of these does EVPN make possible that flood-and-learn could not do?", "options": ["ECMP across spines", "Larger VNIs", "ARP suppression, answering ARP locally from learned IP-to-MAC bindings", "Routed underlay links"], "answer": 2, "explanation": "Because every VTEP knows remote IP-to-MAC mappings from EVPN, it can answer ARP locally. ECMP, VNIs and routed links existed already."}]}
+```

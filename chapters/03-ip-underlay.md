@@ -152,60 +152,6 @@ That narrowness is a feature. The underlay is stable and rarely changes, because
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-3-the-ip-underlay).
-
-**1. Why does making every leaf-spine link a routed Layer 3 link remove the need for spanning tree?**
-
-- A. No Layer 2 domain spans the fabric, so there are no Layer 2 loops to prevent
-- B. Routed links are faster than switched links
-- C. Routing protocols run spanning tree internally
-- D. Routed links carry no broadcast traffic at all
-
-**2. Why are point-to-point fabric links usually given a /31 subnet?**
-
-- A. It holds exactly two usable addresses, one per end, and wastes nothing
-- B. It is required by BGP
-- C. It allows multicast on the link
-- D. It makes the link a loopback
-
-**3. Why is a switch's /32 loopback the address used to reach it?**
-
-- A. It is the only address BGP can advertise
-- B. It stays up as long as the switch is alive and is reachable over every uplink
-- C. It is shared by all switches in the fabric
-- D. It avoids the need for ECMP
-
-**4. Which document describes using BGP for routing in large data centers?**
-
-- A. RFC 7348
-- B. RFC 7432
-- C. RFC 7938
-- D. RFC 8365
-
-**5. Which of these is a reason the chapter gives for choosing eBGP for the underlay?**
-
-- A. It is the only protocol that supports ECMP
-- B. It needs no IP addresses
-- C. The same BGP sessions can later carry the EVPN overlay too
-- D. It replaces VXLAN
-
-**6. How does the AS-numbering scheme keep the fabric loop-free?**
-
-- A. BGP rejects a route whose AS path already contains its own ASN
-- B. Spines drop all routes from leaves
-- C. Each leaf runs spanning tree on its uplinks
-- D. Routes expire after one hop
-
-**7. What does maximum-paths 64 do in the leaf's BGP configuration?**
-
-- A. Installs up to 64 equal-cost paths so ECMP uses every spine
-- B. Limits the number of BGP neighbors to 64
-- C. Sets the maximum number of servers per leaf
-- D. Limits each route to 64 hops
-
-**8. What does BGP unnumbered remove from the underlay design?**
-
-- A. The need for loopback addresses
-- B. The need for AS numbers
-- C. Hand-assigned point-to-point /31 addresses, by peering over IPv6 link-local addresses
-- D. The need for ECMP
+```quiz
+{"questions": [{"q": "Why does making every leaf-spine link a routed Layer 3 link remove the need for spanning tree?", "options": ["No Layer 2 domain spans the fabric, so there are no Layer 2 loops to prevent", "Routed links are faster than switched links", "Routing protocols run spanning tree internally", "Routed links carry no broadcast traffic at all"], "answer": 0, "explanation": "With no Layer 2 domain stretched across the fabric, STP has nothing to block; the routing protocol handles loop prevention while using many paths."}, {"q": "Why are point-to-point fabric links usually given a /31 subnet?", "options": ["It holds exactly two usable addresses, one per end, and wastes nothing", "It is required by BGP", "It allows multicast on the link", "It makes the link a loopback"], "answer": 0, "explanation": "A /31 has exactly two addresses, enough for the two ends of a point-to-point link with no waste."}, {"q": "Why is a switch's /32 loopback the address used to reach it?", "options": ["It is the only address BGP can advertise", "It stays up as long as the switch is alive and is reachable over every uplink", "It is shared by all switches in the fabric", "It avoids the need for ECMP"], "answer": 1, "explanation": "A loopback belongs to the switch, not to one link, so it survives link failures and is reachable over all paths. Later the VTEPs use it."}, {"q": "Which document describes using BGP for routing in large data centers?", "options": ["RFC 7348", "RFC 7432", "RFC 7938", "RFC 8365"], "answer": 2, "explanation": "RFC 7938 covers BGP in large-scale data centers. RFC 7348 is VXLAN, 7432 is EVPN, 8365 is EVPN over VXLAN."}, {"q": "Which of these is a reason the chapter gives for choosing eBGP for the underlay?", "options": ["It is the only protocol that supports ECMP", "It needs no IP addresses", "The same BGP sessions can later carry the EVPN overlay too", "It replaces VXLAN"], "answer": 2, "explanation": "One protocol and one set of sessions serve both the underlay and, later, EVPN. OSPF and IS-IS also support ECMP."}, {"q": "How does the AS-numbering scheme keep the fabric loop-free?", "options": ["BGP rejects a route whose AS path already contains its own ASN", "Spines drop all routes from leaves", "Each leaf runs spanning tree on its uplinks", "Routes expire after one hop"], "answer": 0, "explanation": "With a unique ASN per leaf and a shared ASN for the spines, a route never comes back to the leaf it came from, nor loops between spines."}, {"q": "What does maximum-paths 64 do in the leaf's BGP configuration?", "options": ["Installs up to 64 equal-cost paths so ECMP uses every spine", "Limits the number of BGP neighbors to 64", "Sets the maximum number of servers per leaf", "Limits each route to 64 hops"], "answer": 0, "explanation": "Without it, BGP installs one best path and ECMP collapses to a single link. It must be at least the number of spines."}, {"q": "What does BGP unnumbered remove from the underlay design?", "options": ["The need for loopback addresses", "The need for AS numbers", "Hand-assigned point-to-point /31 addresses, by peering over IPv6 link-local addresses", "The need for ECMP"], "answer": 2, "explanation": "Sessions form over IPv6 link-local addresses, so you no longer assign or track /31s per link. Loopbacks and ASNs remain."}]}
+```

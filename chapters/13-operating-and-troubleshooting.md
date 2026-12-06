@@ -133,60 +133,6 @@ The Appendix gathers the reference tables you will reach for most, and the Gloss
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-13-operating-and-troubleshooting).
-
-**1. What is the chapter's single most useful troubleshooting idea?**
-
-- A. Work from the bottom up: confirm the underlay before suspecting the overlay
-- B. Start with the EVPN routes
-- C. Reboot the spines first
-- D. Check the servers before the fabric
-
-**2. Ping works but real traffic fails across the fabric. What is the most likely cause?**
-
-- A. An RT mismatch
-- B. A missing type 3 route
-- C. MTU: VXLAN adds about 50 bytes, so full-size frames are dropped after encapsulation
-- D. A broken DF election
-
-**3. Why check the l2vpn evpn BGP sessions separately from IPv4 unicast?**
-
-- A. They use different TCP ports
-- B. A session can be up for IPv4 unicast but never activated for l2vpn evpn
-- C. EVPN sessions run over UDP
-- D. IPv4 sessions are only on spines
-
-**4. One VNI works and another does not. Where should you look first?**
-
-- A. The MTU
-- B. The underlay loopbacks
-- C. Spanning tree
-- D. The broken VNI's mapping and RT import, so its type 2 and type 3 routes arrive
-
-**5. A multihomed server sees duplicate packets or a flapping MAC. What is the likely cause?**
-
-- A. MTU too small
-- B. Mismatched ESI between the two leaves, or a broken DF election
-- C. Missing type 5 routes
-- D. Wrong UDP port
-
-**6. Inter-subnet traffic fails while same-subnet traffic works. What do you check?**
-
-- A. The L2VNI
-- B. ARP suppression
-- C. The physical cabling
-- D. The L3VNI, the VRF and the type 5 routes
-
-**7. What does a MAC flap usually indicate?**
-
-- A. A loop, a duplicate address or a misbehaving dual-homed server
-- B. Normal VM migration
-- C. Too many spines
-- D. ARP suppression working
-
-**8. Why is it practical to test fabric changes in a lab first?**
-
-- A. Production switches cannot be changed
-- B. Labs run faster than production
-- C. The stack is standard BGP and Linux networking, so the same topology can be built in ContainerLab with FRR or SONiC
-- D. EVPN only works in labs
+```quiz
+{"questions": [{"q": "What is the chapter's single most useful troubleshooting idea?", "options": ["Work from the bottom up: confirm the underlay before suspecting the overlay", "Start with the EVPN routes", "Reboot the spines first", "Check the servers before the fabric"], "answer": 0, "explanation": "Each layer depends on the ones below, so a fault low down shows up as symptoms everywhere above."}, {"q": "Ping works but real traffic fails across the fabric. What is the most likely cause?", "options": ["An RT mismatch", "A missing type 3 route", "MTU: VXLAN adds about 50 bytes, so full-size frames are dropped after encapsulation", "A broken DF election"], "answer": 2, "explanation": "Small pings fit; full-size frames plus VXLAN overhead exceed an MTU that was not raised."}, {"q": "Why check the l2vpn evpn BGP sessions separately from IPv4 unicast?", "options": ["They use different TCP ports", "A session can be up for IPv4 unicast but never activated for l2vpn evpn", "EVPN sessions run over UDP", "IPv4 sessions are only on spines"], "answer": 1, "explanation": "An established IPv4 session says nothing about whether the EVPN family was activated."}, {"q": "One VNI works and another does not. Where should you look first?", "options": ["The MTU", "The underlay loopbacks", "Spanning tree", "The broken VNI's mapping and RT import, so its type 2 and type 3 routes arrive"], "answer": 3, "explanation": "If one VNI works, the underlay and sessions are fine; the problem is specific to that VNI."}, {"q": "A multihomed server sees duplicate packets or a flapping MAC. What is the likely cause?", "options": ["MTU too small", "Mismatched ESI between the two leaves, or a broken DF election", "Missing type 5 routes", "Wrong UDP port"], "answer": 1, "explanation": "Check the type 4 and type 1 state for that segment."}, {"q": "Inter-subnet traffic fails while same-subnet traffic works. What do you check?", "options": ["The L2VNI", "ARP suppression", "The physical cabling", "The L3VNI, the VRF and the type 5 routes"], "answer": 3, "explanation": "Bridging within the L2VNI is clearly fine, so the problem is in routing."}, {"q": "What does a MAC flap usually indicate?", "options": ["A loop, a duplicate address or a misbehaving dual-homed server", "Normal VM migration", "Too many spines", "ARP suppression working"], "answer": 0, "explanation": "A MAC rapidly reappearing behind different VTEPs is a warning sign; most platforms can alarm on it."}, {"q": "Why is it practical to test fabric changes in a lab first?", "options": ["Production switches cannot be changed", "Labs run faster than production", "The stack is standard BGP and Linux networking, so the same topology can be built in ContainerLab with FRR or SONiC", "EVPN only works in labs"], "answer": 2, "explanation": "Open, standard building blocks make the exact topology reproducible before a change reaches production."}]}
+```

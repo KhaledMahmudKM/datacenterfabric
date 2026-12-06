@@ -201,60 +201,6 @@ Multihoming is the most complex corner of EVPN, and in practice many fabrics kee
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-11-multihoming-and-redundancy).
-
-**1. What is an Ethernet Segment in EVPN multihoming?**
-
-- A. The set of leaf links that attach to the same multihomed server, identified by an ESI
-- B. A VXLAN segment identified by a VNI
-- C. A link between two spines
-- D. A VLAN on one leaf
-
-**2. How does EVPN multihoming differ from classic MLAG?**
-
-- A. It needs a dedicated peer link between the two leaves
-- B. It only works with three leaves
-- C. The two leaves coordinate through BGP EVPN routes, with no special peer link
-- D. It does not support link aggregation
-
-**3. What is the Designated Forwarder (DF)?**
-
-- A. The leaf that forwards all unicast traffic
-- B. The one leaf on a segment that delivers BUM traffic to the server
-- C. The spine acting as route reflector
-- D. The border leaf
-
-**4. Which route type do leaves use to discover segment peers and elect the DF?**
-
-- A. Type 1
-- B. Type 2
-- C. Type 4
-- D. Type 5
-
-**5. What does split-horizon filtering prevent?**
-
-- A. Routing loops in the underlay
-- B. Duplicate type 2 routes
-- C. A server receiving its own flooded frame back through its other leaf
-- D. ARP suppression
-
-**6. What is aliasing, provided by the per-ES type 1 route?**
-
-- A. Letting remote VTEPs load-balance to both leaves even if they learned the MAC from only one
-- B. Giving a host two MAC addresses
-- C. Renaming VNIs
-- D. Electing the DF
-
-**7. Leaf 1 fails. How do remote VTEPs quickly stop sending its servers' traffic there?**
-
-- A. One per-ES type 1 route is withdrawn: mass withdrawal
-- B. Leaf 1 withdraws a type 2 route for every MAC
-- C. The spines detect it by MAC aging
-- D. Leaf 2 sends a type 5 route
-
-**8. Which statement about multihoming in practice is true, according to the chapter?**
-
-- A. Every server must be multihomed
-- B. EVPN multihoming is never used
-- C. Many fabrics keep it simple: MLAG, or single-homed servers with application-level redundancy
-- D. Multihoming needs underlay multicast
+```quiz
+{"questions": [{"q": "What is an Ethernet Segment in EVPN multihoming?", "options": ["The set of leaf links that attach to the same multihomed server, identified by an ESI", "A VXLAN segment identified by a VNI", "A link between two spines", "A VLAN on one leaf"], "answer": 0, "explanation": "Both leaves configure the same ESI for the links to that server."}, {"q": "How does EVPN multihoming differ from classic MLAG?", "options": ["It needs a dedicated peer link between the two leaves", "It only works with three leaves", "The two leaves coordinate through BGP EVPN routes, with no special peer link", "It does not support link aggregation"], "answer": 2, "explanation": "Standards-based EVPN multihoming coordinates over BGP, so any two leaves can share a server."}, {"q": "What is the Designated Forwarder (DF)?", "options": ["The leaf that forwards all unicast traffic", "The one leaf on a segment that delivers BUM traffic to the server", "The spine acting as route reflector", "The border leaf"], "answer": 1, "explanation": "If both leaves forwarded BUM, the server would get duplicates, so only the DF does."}, {"q": "Which route type do leaves use to discover segment peers and elect the DF?", "options": ["Type 1", "Type 2", "Type 4", "Type 5"], "answer": 2, "explanation": "Type 4, the Ethernet Segment route: leaves that see a shared ESI know they are peers and run the election."}, {"q": "What does split-horizon filtering prevent?", "options": ["Routing loops in the underlay", "Duplicate type 2 routes", "A server receiving its own flooded frame back through its other leaf", "ARP suppression"], "answer": 2, "explanation": "A frame that came from a given Ethernet Segment is never sent back out that segment's local links."}, {"q": "What is aliasing, provided by the per-ES type 1 route?", "options": ["Letting remote VTEPs load-balance to both leaves even if they learned the MAC from only one", "Giving a host two MAC addresses", "Renaming VNIs", "Electing the DF"], "answer": 0, "explanation": "The type 1 route tells remote VTEPs that both leaves reach everything on the segment."}, {"q": "Leaf 1 fails. How do remote VTEPs quickly stop sending its servers' traffic there?", "options": ["One per-ES type 1 route is withdrawn: mass withdrawal", "Leaf 1 withdraws a type 2 route for every MAC", "The spines detect it by MAC aging", "Leaf 2 sends a type 5 route"], "answer": 0, "explanation": "One withdrawal moves all MACs on the segment to Leaf 2 at once, instead of thousands of type 2 withdrawals."}, {"q": "Which statement about multihoming in practice is true, according to the chapter?", "options": ["Every server must be multihomed", "EVPN multihoming is never used", "Many fabrics keep it simple: MLAG, or single-homed servers with application-level redundancy", "Multihoming needs underlay multicast"], "answer": 2, "explanation": "How much multihoming to use is a design decision; many servers are simply single-homed."}]}
+```

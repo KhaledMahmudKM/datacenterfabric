@@ -138,60 +138,6 @@ The next chapter puts types 2 and 3 to work together, walking a real packet exch
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-8-evpn-route-types).
-
-**1. Which EVPN route type advertises an individual host's MAC, optionally with its IP?**
-
-- A. Type 1
-- B. Type 2
-- C. Type 3
-- D. Type 5
-
-**2. Which route type lets a VTEP announce that it has members in a VNI, for BUM delivery?**
-
-- A. Type 2
-- B. Type 3
-- C. Type 4
-- D. Type 5
-
-**3. Which route type advertises whole IP prefixes for routing between subnets?**
-
-- A. Type 1
-- B. Type 3
-- C. Type 4
-- D. Type 5
-
-**4. Which two route types exist to make dual-homed (multihomed) hosts work?**
-
-- A. Types 1 and 4
-- B. Types 2 and 3
-- C. Types 3 and 5
-- D. Types 2 and 5
-
-**5. Which field of a type 2 route makes ARP suppression possible?**
-
-- A. The route distinguisher
-- B. The IP address paired with the MAC
-- C. The ESI
-- D. The L3VNI label
-
-**6. In a type 2 route, what is Label 1?**
-
-- A. The L3VNI, for routing
-- B. The L2VNI, the bridging segment the host is in
-- C. The ESI
-- D. The UDP port
-
-**7. What does a type 3 route set replace from plain flood-and-learn?**
-
-- A. The VXLAN header
-- B. ECMP
-- C. The underlay routing
-- D. Manual or multicast-based BUM configuration: the flood list is built from BGP
-
-**8. Which traffic rides on type 2 routes?**
-
-- A. BUM traffic
-- B. Known unicast
-- C. Routing to external networks
-- D. Designated forwarder election
+```quiz
+{"questions": [{"q": "Which EVPN route type advertises an individual host's MAC, optionally with its IP?", "options": ["Type 1", "Type 2", "Type 3", "Type 5"], "answer": 1, "explanation": "Type 2, the MAC/IP advertisement, is the route you see most in show output."}, {"q": "Which route type lets a VTEP announce that it has members in a VNI, for BUM delivery?", "options": ["Type 2", "Type 3", "Type 4", "Type 5"], "answer": 1, "explanation": "Type 3, Inclusive Multicast Ethernet Tag (IMET), builds the flood list per VNI."}, {"q": "Which route type advertises whole IP prefixes for routing between subnets?", "options": ["Type 1", "Type 3", "Type 4", "Type 5"], "answer": 3, "explanation": "Type 5 is the IP Prefix route, covered in Chapter 10."}, {"q": "Which two route types exist to make dual-homed (multihomed) hosts work?", "options": ["Types 1 and 4", "Types 2 and 3", "Types 3 and 5", "Types 2 and 5"], "answer": 0, "explanation": "Type 1 (Ethernet auto-discovery) and type 4 (Ethernet segment), covered in Chapter 11."}, {"q": "Which field of a type 2 route makes ARP suppression possible?", "options": ["The route distinguisher", "The IP address paired with the MAC", "The ESI", "The L3VNI label"], "answer": 1, "explanation": "When the route carries both MAC and IP, every VTEP learns the binding and can answer ARP itself."}, {"q": "In a type 2 route, what is Label 1?", "options": ["The L3VNI, for routing", "The L2VNI, the bridging segment the host is in", "The ESI", "The UDP port"], "answer": 1, "explanation": "Label 1 is the L2VNI; the optional Label 2 is the L3VNI used for routing between segments."}, {"q": "What does a type 3 route set replace from plain flood-and-learn?", "options": ["The VXLAN header", "ECMP", "The underlay routing", "Manual or multicast-based BUM configuration: the flood list is built from BGP"], "answer": 3, "explanation": "The flood list now builds and updates itself from BGP, so most fabrics use head-end replication without underlay multicast."}, {"q": "Which traffic rides on type 2 routes?", "options": ["BUM traffic", "Known unicast", "Routing to external networks", "Designated forwarder election"], "answer": 1, "explanation": "Known unicast uses type 2; BUM discovery uses type 3; inter-subnet routing type 5; multihoming types 1 and 4."}]}
+```

@@ -180,60 +180,6 @@ Everything so far keeps traffic inside **one** segment. VM A and VM B were in th
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-9-evpn-vxlan-in-action).
-
-**1. When VM A comes online under Leaf 1, what does Leaf 1 do first in EVPN terms?**
-
-- A. Builds a type 2 route for VM A and sends it to the spines, which reflect it
-- B. Floods VM A's MAC to all VTEPs
-- C. Sends a type 5 route for VM A's subnet
-- D. Waits for remote VTEPs to discover VM A
-
-**2. VM B under Leaf 3 sends an ARP request for VM A's IP. What happens?**
-
-- A. The ARP is flooded to every VTEP in VNI 10
-- B. Leaf 1 answers it after receiving the flood
-- C. Leaf 3 answers it from its EVPN knowledge; the broadcast never crosses the fabric
-- D. The spines answer it
-
-**3. How does Leaf 3 encapsulate VM B's unicast frame to VM A?**
-
-- A. VNI 10, outer IP from VM B to VM A
-- B. VNI 10, outer IP from Leaf 3's loopback to Leaf 1's loopback
-- C. No encapsulation: it is bridged at Layer 2
-- D. Sent to a multicast group for VNI 10
-
-**4. Compared with flood-and-learn, what did this EVPN exchange avoid?**
-
-- A. Encapsulation
-- B. ECMP
-- C. BGP sessions
-- D. Discovery flooding, ARP flooding and the first-packet penalty
-
-**5. Which BGP address family must be enabled on the leaf for EVPN?**
-
-- A. ipv4 unicast
-- B. l2vpn evpn
-- C. ipv6 unicast
-- D. vpnv4 unicast
-
-**6. In FRR, what does advertise-all-vni do?**
-
-- A. Advertises every IP prefix as type 5
-- B. Enables ECMP for all VNIs
-- C. Turns on flood-and-learn
-- D. Advertises the locally configured VNIs and their hosts into EVPN
-
-**7. Why is the Linux VXLAN device created with nolearning?**
-
-- A. EVPN, not data-plane learning, is now the source of truth for where MACs live
-- B. To save memory
-- C. Learning is not supported on loopbacks
-- D. To disable ARP
-
-**8. What can the fabric NOT yet do at the end of this chapter?**
-
-- A. Bridge within a VNI
-- B. Suppress ARP
-- C. Route traffic between different subnets
-- D. Use ECMP for tunnels
+```quiz
+{"questions": [{"q": "When VM A comes online under Leaf 1, what does Leaf 1 do first in EVPN terms?", "options": ["Builds a type 2 route for VM A and sends it to the spines, which reflect it", "Floods VM A's MAC to all VTEPs", "Sends a type 5 route for VM A's subnet", "Waits for remote VTEPs to discover VM A"], "answer": 0, "explanation": "Leaf 1 learns VM A locally and advertises it at once as a type 2 route; the spines reflect it to every leaf."}, {"q": "VM B under Leaf 3 sends an ARP request for VM A's IP. What happens?", "options": ["The ARP is flooded to every VTEP in VNI 10", "Leaf 1 answers it after receiving the flood", "Leaf 3 answers it from its EVPN knowledge; the broadcast never crosses the fabric", "The spines answer it"], "answer": 2, "explanation": "This is ARP suppression: Leaf 3 already holds VM A's IP and MAC from the type 2 route."}, {"q": "How does Leaf 3 encapsulate VM B's unicast frame to VM A?", "options": ["VNI 10, outer IP from VM B to VM A", "VNI 10, outer IP from Leaf 3's loopback to Leaf 1's loopback", "No encapsulation: it is bridged at Layer 2", "Sent to a multicast group for VNI 10"], "answer": 1, "explanation": "Exactly as in Chapter 5: VXLAN with the segment's VNI, outer IP between the two VTEP loopbacks."}, {"q": "Compared with flood-and-learn, what did this EVPN exchange avoid?", "options": ["Encapsulation", "ECMP", "BGP sessions", "Discovery flooding, ARP flooding and the first-packet penalty"], "answer": 3, "explanation": "The control plane delivered everything beforehand, so nothing had to be flooded."}, {"q": "Which BGP address family must be enabled on the leaf for EVPN?", "options": ["ipv4 unicast", "l2vpn evpn", "ipv6 unicast", "vpnv4 unicast"], "answer": 1, "explanation": "EVPN routes travel in the l2vpn evpn address family."}, {"q": "In FRR, what does advertise-all-vni do?", "options": ["Advertises every IP prefix as type 5", "Enables ECMP for all VNIs", "Turns on flood-and-learn", "Advertises the locally configured VNIs and their hosts into EVPN"], "answer": 3, "explanation": "It tells BGP to advertise all locally known VNIs and the hosts learned in them."}, {"q": "Why is the Linux VXLAN device created with nolearning?", "options": ["EVPN, not data-plane learning, is now the source of truth for where MACs live", "To save memory", "Learning is not supported on loopbacks", "To disable ARP"], "answer": 0, "explanation": "With EVPN driving the MAC table, data-plane learning would only compete with it."}, {"q": "What can the fabric NOT yet do at the end of this chapter?", "options": ["Bridge within a VNI", "Suppress ARP", "Route traffic between different subnets", "Use ECMP for tunnels"], "answer": 2, "explanation": "So far everything stays within one subnet and VNI. Routing between subnets comes in Chapter 10."}]}
+```

@@ -125,60 +125,6 @@ We now have a topology where every leaf can reach every other leaf over many equ
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-2-the-spine-leaf-clos-fabric).
-
-**1. What is the defining wiring rule of a spine-leaf fabric?**
-
-- A. Every leaf connects to every other leaf
-- B. Each leaf connects to exactly one spine
-- C. Spines connect to servers, leaves connect to the core
-- D. Every leaf connects to every spine, and no leaf-to-leaf or spine-to-spine links exist
-
-**2. In a fabric with three spines, how many equal-cost paths join any two leaves?**
-
-- A. One
-- B. Two
-- C. Three
-- D. Six
-
-**3. What does ECMP do in a spine-leaf fabric?**
-
-- A. Chooses the single shortest path
-- B. Blocks redundant paths to prevent loops
-- C. Encrypts traffic between leaves
-- D. Spreads traffic across all equal-cost paths at once
-
-**4. How many switches does traffic between two servers on different leaves cross?**
-
-- A. Three: a leaf, a spine and another leaf
-- B. One: the spine
-- C. Two: a leaf and a spine
-- D. It depends on how busy the core is
-
-**5. The fabric needs more bandwidth between leaves. What do you add?**
-
-- A. A leaf
-- B. A bigger core chassis
-- C. A spine
-- D. More VLANs
-
-**6. What limits the number of spines a fabric can have?**
-
-- A. The number of uplink ports on each leaf
-- B. The number of servers
-- C. The number of VLANs
-- D. The spanning tree diameter
-
-**7. What is a super-spine (5-stage) fabric used for?**
-
-- A. Replacing the leaves with larger switches
-- B. Connecting several spine-leaf pods with another CLOS stage
-- C. Running spanning tree between spines
-- D. Connecting servers directly to spines
-
-**8. Why does building a fabric from identical fixed-form switches help automation?**
-
-- A. Fixed switches need no configuration
-- B. Fixed switches cannot be configured by hand
-- C. One configuration template covers every switch of a given role
-- D. They run spanning tree automatically
+```quiz
+{"questions": [{"q": "What is the defining wiring rule of a spine-leaf fabric?", "options": ["Every leaf connects to every other leaf", "Each leaf connects to exactly one spine", "Spines connect to servers, leaves connect to the core", "Every leaf connects to every spine, and no leaf-to-leaf or spine-to-spine links exist"], "answer": 3, "explanation": "Every leaf to every spine, and nothing else between switches. That rule is what gives every pair of leaves equal parallel paths."}, {"q": "In a fabric with three spines, how many equal-cost paths join any two leaves?", "options": ["One", "Two", "Three", "Six"], "answer": 2, "explanation": "Each spine offers one leaf-spine-leaf path, so the number of paths equals the number of spines: three."}, {"q": "What does ECMP do in a spine-leaf fabric?", "options": ["Chooses the single shortest path", "Blocks redundant paths to prevent loops", "Encrypts traffic between leaves", "Spreads traffic across all equal-cost paths at once"], "answer": 3, "explanation": "Equal-Cost Multi-Path forwarding uses all equal paths simultaneously, so every link carries traffic."}, {"q": "How many switches does traffic between two servers on different leaves cross?", "options": ["Three: a leaf, a spine and another leaf", "One: the spine", "Two: a leaf and a spine", "It depends on how busy the core is"], "answer": 0, "explanation": "The path is always leaf, spine, leaf. That fixed length is why latency between any two servers is consistent."}, {"q": "The fabric needs more bandwidth between leaves. What do you add?", "options": ["A leaf", "A bigger core chassis", "A spine", "More VLANs"], "answer": 2, "explanation": "A new spine gives every leaf one more parallel path, widening the whole fabric. A new leaf adds server ports, not leaf-to-leaf bandwidth."}, {"q": "What limits the number of spines a fabric can have?", "options": ["The number of uplink ports on each leaf", "The number of servers", "The number of VLANs", "The spanning tree diameter"], "answer": 0, "explanation": "A leaf connects once to each spine, so it can have only as many spines as it has uplink ports."}, {"q": "What is a super-spine (5-stage) fabric used for?", "options": ["Replacing the leaves with larger switches", "Connecting several spine-leaf pods with another CLOS stage", "Running spanning tree between spines", "Connecting servers directly to spines"], "answer": 1, "explanation": "When one fabric is not enough, each fabric becomes a pod and a super-spine layer joins the pods, applying the same CLOS idea one level up."}, {"q": "Why does building a fabric from identical fixed-form switches help automation?", "options": ["Fixed switches need no configuration", "Fixed switches cannot be configured by hand", "One configuration template covers every switch of a given role", "They run spanning tree automatically"], "answer": 2, "explanation": "Uniform hardware per role means one template, filled with per-switch data, configures every spine or every leaf."}]}
+```

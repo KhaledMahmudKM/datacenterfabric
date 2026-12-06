@@ -171,60 +171,6 @@ With a design in hand and built, the job shifts to keeping it healthy. The final
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-12-designing-a-fabric).
-
-**1. What sets the maximum number of spines in a single fabric?**
-
-- A. The number of ports on each spine
-- B. The number of uplink ports on each leaf
-- C. The number of servers
-- D. The number of VNIs
-
-**2. What sets the maximum number of leaves in a single fabric?**
-
-- A. The number of ports on each spine
-- B. The number of uplink ports on each leaf
-- C. The size of the ASN range
-- D. The VNI size
-
-**3. A leaf has 48 x 25 Gbps server ports and 8 x 100 Gbps uplinks. What is its oversubscription?**
-
-- A. 1:1
-- B. 1.5:1
-- C. 3:1
-- D. 6:1
-
-**4. With 8 spines of 64 ports and 48 servers per leaf, roughly how many servers fit in one fabric?**
-
-- A. About 384
-- B. About 512
-- C. About 3000
-- D. About 30 000
-
-**5. How does a design grow past one fabric?**
-
-- A. Buy larger spines
-- B. Connect leaves directly to each other
-- C. Build more fabrics as pods and join them with a super-spine stage
-- D. Stretch VLANs between fabrics
-
-**6. Why encode a switch's position into its addresses, such as loopback 10.0.1.7 and ASN 65107 for Leaf 7?**
-
-- A. It is required by BGP
-- B. People and scripts can read a switch's identity from its numbers, which makes the fabric automatable
-- C. It saves IP addresses
-- D. It enables ECMP
-
-**7. What is the role of dedicated border leaves?**
-
-- A. To act as route reflectors
-- B. To connect the fabric to the WAN, internet edge, firewalls and load balancers
-- C. To host all default gateways
-- D. To run spanning tree
-
-**8. What is the payoff of generating configurations from templates and per-switch data?**
-
-- A. Faster switches
-- B. Consistency: every switch of a role follows the same rule, removing a class of human error
-- C. Fewer BGP sessions
-- D. No need for a numbering plan
+```quiz
+{"questions": [{"q": "What sets the maximum number of spines in a single fabric?", "options": ["The number of ports on each spine", "The number of uplink ports on each leaf", "The number of servers", "The number of VNIs"], "answer": 1, "explanation": "A leaf connects once to each spine, so its uplink count caps the spines."}, {"q": "What sets the maximum number of leaves in a single fabric?", "options": ["The number of ports on each spine", "The number of uplink ports on each leaf", "The size of the ASN range", "The VNI size"], "answer": 0, "explanation": "A spine connects once to each leaf, so its port count caps the leaves."}, {"q": "A leaf has 48 x 25 Gbps server ports and 8 x 100 Gbps uplinks. What is its oversubscription?", "options": ["1:1", "1.5:1", "3:1", "6:1"], "answer": 1, "explanation": "1200 Gbps of server capacity against 800 Gbps of uplinks gives 1.5:1."}, {"q": "With 8 spines of 64 ports and 48 servers per leaf, roughly how many servers fit in one fabric?", "options": ["About 384", "About 512", "About 3000", "About 30 000"], "answer": 2, "explanation": "64 leaves (one per spine port) times 48 servers is 3072."}, {"q": "How does a design grow past one fabric?", "options": ["Buy larger spines", "Connect leaves directly to each other", "Build more fabrics as pods and join them with a super-spine stage", "Stretch VLANs between fabrics"], "answer": 2, "explanation": "Each fabric becomes a pod; a super-spine layer forms a 5-stage CLOS with the same small switches."}, {"q": "Why encode a switch's position into its addresses, such as loopback 10.0.1.7 and ASN 65107 for Leaf 7?", "options": ["It is required by BGP", "People and scripts can read a switch's identity from its numbers, which makes the fabric automatable", "It saves IP addresses", "It enables ECMP"], "answer": 1, "explanation": "Regular, predictable numbering is what lets templates and scripts generate configurations."}, {"q": "What is the role of dedicated border leaves?", "options": ["To act as route reflectors", "To connect the fabric to the WAN, internet edge, firewalls and load balancers", "To host all default gateways", "To run spanning tree"], "answer": 1, "explanation": "They advertise external destinations in as type 5 routes and summarize fabric subnets outward, keeping other leaves uniform."}, {"q": "What is the payoff of generating configurations from templates and per-switch data?", "options": ["Faster switches", "Consistency: every switch of a role follows the same rule, removing a class of human error", "Fewer BGP sessions", "No need for a numbering plan"], "answer": 1, "explanation": "Templates depend on a numbering plan, and in return remove per-device hand configuration mistakes."}]}
+```

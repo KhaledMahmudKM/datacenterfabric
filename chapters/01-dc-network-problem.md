@@ -150,60 +150,6 @@ The next chapter introduces the topology that delivers all four. It is an old id
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-1-the-data-center-network-problem).
-
-**1. In the classic three-tier design, which layer did servers plug into?**
-
-- A. The core layer
-- B. The aggregation layer
-- C. The access layer
-- D. The spine layer
-
-**2. Which kind of traffic was the three-tier design built for?**
-
-- A. East-west traffic between servers
-- B. Storage replication traffic
-- C. North-south traffic between servers and outside clients
-- D. Virtual machine migration traffic
-
-**3. Why did growing east-west traffic make the core a bottleneck?**
-
-- A. Core switches could not run spanning tree
-- B. East-west flows between blocks had to climb to the core and come back down
-- C. East-west traffic needed a separate VLAN per server
-- D. The core only forwarded north-south traffic
-
-**4. An access switch has 48 server ports at 10 Gbps and two 40 Gbps uplinks. What is its oversubscription?**
-
-- A. 1:1
-- B. 2.4:1
-- C. 4:1
-- D. 6:1
-
-**5. What does the Spanning Tree Protocol do with redundant parallel links?**
-
-- A. Load-balances traffic across them
-- B. Blocks all but one so the topology has no loops
-- C. Bundles them into one logical link
-- D. Turns them into routed links
-
-**6. What does 'scale-out growth' mean for a data center network?**
-
-- A. Replacing the core with a bigger chassis
-- B. Moving servers to another data center
-- C. Raising the oversubscription ratio
-- D. Adding capacity by adding more of the same small switches
-
-**7. Which of these is NOT one of the four requirements the chapter lists for a modern data center network?**
-
-- A. A single large core switch for all traffic
-- B. High, predictable bandwidth between any two servers
-- C. Low oversubscription
-- D. All links forwarding at once
-
-**8. Why is high oversubscription a problem for modern applications?**
-
-- A. It disables spanning tree
-- B. It limits the number of VLANs
-- C. Internal east-west flows fight for scarce uplinks, causing congestion and unpredictable latency
-- D. It prevents servers from reaching the internet
+```quiz
+{"questions": [{"q": "In the classic three-tier design, which layer did servers plug into?", "options": ["The core layer", "The aggregation layer", "The access layer", "The spine layer"], "answer": 2, "explanation": "Servers connected to access switches; aggregation bundled the access switches, and the core joined the aggregation blocks. Spine is a spine-leaf term, not a three-tier one."}, {"q": "Which kind of traffic was the three-tier design built for?", "options": ["East-west traffic between servers", "Storage replication traffic", "North-south traffic between servers and outside clients", "Virtual machine migration traffic"], "answer": 2, "explanation": "Three-tier assumed most traffic entered at the core, went down to a server and back out: north-south. The other three are all server-to-server, east-west flows."}, {"q": "Why did growing east-west traffic make the core a bottleneck?", "options": ["Core switches could not run spanning tree", "East-west flows between blocks had to climb to the core and come back down", "East-west traffic needed a separate VLAN per server", "The core only forwarded north-south traffic"], "answer": 1, "explanation": "Every flow between two blocks crossed the core, so the core had to carry all of it; making it faster meant ever bigger chassis. Spanning tree and VLANs were separate problems."}, {"q": "An access switch has 48 server ports at 10 Gbps and two 40 Gbps uplinks. What is its oversubscription?", "options": ["1:1", "2.4:1", "4:1", "6:1"], "answer": 3, "explanation": "48 x 10 = 480 Gbps down and 2 x 40 = 80 Gbps up, and 480 / 80 = 6, so 6:1."}, {"q": "What does the Spanning Tree Protocol do with redundant parallel links?", "options": ["Load-balances traffic across them", "Blocks all but one so the topology has no loops", "Bundles them into one logical link", "Turns them into routed links"], "answer": 1, "explanation": "STP finds a loop-free tree by blocking redundant links. The blocked link stays cabled but carries nothing until the active one fails, wasting capacity. Bundling is link aggregation, not STP."}, {"q": "What does 'scale-out growth' mean for a data center network?", "options": ["Replacing the core with a bigger chassis", "Moving servers to another data center", "Raising the oversubscription ratio", "Adding capacity by adding more of the same small switches"], "answer": 3, "explanation": "Scale-out adds more identical units. Replacing the core with a bigger box is scale-up, the approach that stopped working."}, {"q": "Which of these is NOT one of the four requirements the chapter lists for a modern data center network?", "options": ["A single large core switch for all traffic", "High, predictable bandwidth between any two servers", "Low oversubscription", "All links forwarding at once"], "answer": 0, "explanation": "The fourth requirement is scale-out growth with small switches. One large core is exactly the scale-up design being replaced."}, {"q": "Why is high oversubscription a problem for modern applications?", "options": ["It disables spanning tree", "It limits the number of VLANs", "Internal east-west flows fight for scarce uplinks, causing congestion and unpredictable latency", "It prevents servers from reaching the internet"], "answer": 2, "explanation": "Applications now depend on many internal calls between servers. When uplinks are scarce, those flows congest and latency becomes unpredictable."}]}
+```
